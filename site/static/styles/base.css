@@ -44,25 +44,6 @@
     --style-body-font-mobile: 1.1rem;
 
     --animation-bezier: cubic-bezier(0.175, 0.885, 0.32, 1.275);
-
-    /* Notch Geometry Variables */
-    --notch-desktop: polygon(
-        0 0,
-        calc(100% - 92px) 0,
-        calc(100% - 72px) 40px,
-        100% 40px,
-        100% 100%,
-        0 100%
-    );
-    --notch-mobile: polygon(
-        0 0,
-        calc(100% - 77px) 0,
-        calc(100% - 57px) 40px,
-        100% 40px,
-        100% 100%,
-        0 100%
-    );
-    --notch-controls-desktop: polygon(0 0, 100% 0, 100% 100%, 20px 100%);
 }
 
 i,

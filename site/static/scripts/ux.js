@@ -113,7 +113,7 @@
     /* ── Reveal cards on scroll ──────────────────────────────────────── */
     if (!reduceMotion && "IntersectionObserver" in window) {
         var revealTargets = document.querySelectorAll(
-            ".blog-card, .event-card, .member-card-compact, .dir-card"
+            ".blog-card, .event-card, .member-card-compact"
         );
         if (revealTargets.length) {
             var observer = new IntersectionObserver(function (entries) {

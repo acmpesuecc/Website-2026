@@ -167,12 +167,6 @@ figure > figcaption > * {
     margin-bottom: 2rem;
 }
 
-.post-description {
-    font-size: 1.2rem;
-    color: var(--color-text);
-    margin-bottom: 2rem;
-}
-
 .post-metadata {
     margin-bottom: 2rem;
     padding-bottom: 1.5rem;
@@ -452,113 +446,6 @@ blockquote code {
 }
 
 /* Anchor link styling */
-.anchor {
-    color: var(--color-text-dim);
-    text-decoration: none;
-    margin-left: 0.4rem;
-    font-weight: 600;
-    font-size: 0.9rem;
-    vertical-align: middle;
-}
-
-.anchor:hover {
-    color: var(--color-primary-dim);
-}
-
-/* Table of Contents styling */
-h1#table-of-contents {
-    color: var(--color-primary);
-    font-weight: 700;
-}
-
-h1#table-of-contents + ul {
-    margin-top: 0.6rem;
-    margin-bottom: 1.2rem;
-    padding-left: 1.25rem;
-}
-
-h1#table-of-contents + ul li {
-    margin: 0.5rem 0;
-}
-
-h1#table-of-contents + ul a {
-    color: var(--color-primary-dim);
-    text-decoration: none;
-}
-
-h1#table-of-contents + ul a:hover {
-    color: var(--color-primary);
-    text-decoration: underline;
-}
-
-ul,
-ol {
-    margin: 0.6rem 0 0.6rem 1.1rem;
-}
-
-/* Video containers */
-.video-container-1610 {
-    position: relative;
-    padding-bottom: 62.5%;
-    height: 0;
-    margin-bottom: 0.5rem;
-}
-.video-container-1610 iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-}
-
-.video-container {
-    position: relative;
-    padding-bottom: 56.25%;
-    height: 0;
-    margin-bottom: 0.5rem;
-}
-.video-container iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-}
-
-/* Lastfm */
-#lastfm {
-    margin: 1rem 0;
-    display: flex;
-    flex-direction: column;
-}
-
-#lastfm .lastfm-row {
-    display: grid;
-    grid-template-columns: 56px 1fr auto;
-    align-items: center;
-    gap: 1.2rem;
-    padding: 0.45rem;
-    border-bottom: 1px solid var(--color-text-low);
-}
-
-#lastfm .cover {
-    width: 56px;
-    height: 56px;
-    border-radius: 4px;
-    object-fit: cover;
-}
-
-#lastfm .title {
-    font-weight: 600;
-    text-decoration: none;
-    color: var(--color-primary);
-}
-
-#lastfm .artist {
-    color: var(--color-text-dim);
-    font-size: 0.9rem;
-}
-
 /* Inline code */
 dd > code,
 p > code,
@@ -600,13 +487,6 @@ h6 > em {
     line-height: 1.2;
 }
 
-nav > .navigations > .header-element,
-nav > .navigations > .header-element-author {
-    font-family: Inter;
-    font-size: 1.1rem;
-    font-weight: 500;
-}
-
 pre a {
     word-break: break-word;
     overflow-wrap: anywhere;
@@ -622,93 +502,11 @@ pre a {
     color: #fff;
 }
 
-.authors-placeholder p {
-    margin: 0 0 0.6rem 0;
-    color: var(--color-text);
-    font-weight: 600;
-}
-
-#lastfm .lastfm-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-}
-
-#lastfm .lastfm-row.now-playing {
-    background-color: var(--inline-code-bg);
-    padding: 0.75rem;
-    padding-left: calc(0.75rem + 10px);
-    padding-right: calc(0.75rem + 10px);
-    border-bottom: none;
-    margin: 0 -10px 0.75rem -10px;
-}
-
-#lastfm .lastfm-row:last-child {
-    border-bottom: none;
-}
-
-#lastfm .meta {
-    min-width: 0;
-    flex: 1;
-}
-
-#lastfm .title:hover {
-    text-decoration: underline;
-}
-
-#lastfm .time {
-    color: var(--color-text-dim, #999);
-    font-size: 0.95rem;
-    white-space: nowrap;
-    text-align: right;
-    flex-shrink: 0;
-    font-family: Inter, Roboto;
-}
-
-.image-grid {
-    column-count: 2;
-    column-gap: 0.5rem;
-}
-
-.image-grid > * {
-    display: inline-block;
-    width: 100%;
-    break-inside: avoid;
-}
-
-.image-grid > * > img {
-    width: 100%;
-    height: auto;
-    display: block;
-    margin: 0;
-    border-radius: var(--style-border-radius);
-    cursor: pointer;
-    transition: transform 0.2s ease;
-}
-
-.twitter-tweet {
-    margin-left: auto;
-    margin-right: auto;
-    width: 100%;
-    height: auto;
-}
-
 hr {
     border: 0;
     height: 1px;
     background: var(--color-hr);
     margin: 3rem 0;
-}
-
-.embed-item {
-    --float-duration: 7s;
-    animation: float var(--float-duration) cubic-bezier(0.22, 1.5, 0.35, 1)
-        infinite;
-}
-
-.embed-item:hover {
-    transform: translateY(-14px) scale(1.04);
-    box-shadow: 0 28px 60px rgba(2, 6, 23, 0.16);
 }
 
 .announcement-container {

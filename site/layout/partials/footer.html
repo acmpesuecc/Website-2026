@@ -337,7 +337,7 @@
         // Global Card 3D Tilt and Spotlight Delegation
         if (!reduceMotion && finePointer) {
             const cardSelector =
-                ".member-card, .member-card-compact, .dir-card, .blog-card-inner, .event-card-inner, .root-nav.glass-pill, .root-logo";
+                ".member-card-compact, .blog-card-inner, .event-card-inner, .root-nav.glass-pill, .root-logo";
             let raf = 0, lastEvent = null;
 
             document.addEventListener("pointermove", (e) => {

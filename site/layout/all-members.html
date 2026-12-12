@@ -21,7 +21,9 @@
             </div>
         </header>
 
-        <article class="content">
+        {{template "collection-tools" .}}
+
+        <article class="content" id="main-content" tabindex="-1">
 
         {{ range $key, $members := .DeepDataMerge.CollectionsMap }}
             {{ if eq $key "collections/members.html" }}

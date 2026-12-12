@@ -134,6 +134,10 @@
     </script>
 </footer>
 
+<button id="backToTop" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
 <dialog id="help-modal">
     <div class="help-content">
         <h2>Keyboard Shortcuts</h2>
@@ -149,104 +153,25 @@
         </div>
 
         <div class="shortcuts-container">
-            <!-- Category: Window Management -->
-            <div class="shortcut-category-section" data-category="windows">
-                <h3>Window Management</h3>
+            <!-- Category: Search -->
+            <div class="shortcut-category-section" data-category="search">
+                <h3>Search</h3>
                 <ul class="shortcut-list">
                     <li class="shortcut-item">
                         <div class="shortcut-keys">
-                            <kbd>Shift</kbd> + <kbd>Q</kbd>
+                            <kbd>Shift</kbd> + <kbd>K</kbd>
                         </div>
-                        <span class="shortcut-desc">Close current window</span>
-                    </li>
-                    <li class="shortcut-item">
-                        <div class="shortcut-keys">
-                            <kbd>Shift</kbd> + <kbd>F</kbd>
-                        </div>
-                        <span class="shortcut-desc"
-                            >Toggle full-width window</span
-                        >
-                    </li>
-                </ul>
-            </div>
-
-            <!-- Category: Navigation & Scrolling -->
-            <div class="shortcut-category-section" data-category="navigation">
-                <h3>Navigation &amp; Scrolling</h3>
-                <ul class="shortcut-list">
-                    <li class="shortcut-item">
-                        <div class="shortcut-keys">
-                            <kbd>Shift</kbd> + <kbd>←</kbd> / <kbd>→</kbd>
-                        </div>
-                        <span class="shortcut-desc"
-                            >Move focus to left/right window</span
-                        >
-                    </li>
-                    <li class="shortcut-item">
-                        <div class="shortcut-keys">
-                            <kbd>Shift</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd>
-                        </div>
-                        <span class="shortcut-desc"
-                            >Move focus to window above/below</span
-                        >
-                    </li>
-                </ul>
-            </div>
-
-            <!-- Category: Overview Mode -->
-            <div class="shortcut-category-section" data-category="overview">
-                <h3>Overview Mode</h3>
-                <ul class="shortcut-list">
-                    <li class="shortcut-item">
-                        <div class="shortcut-keys"><kbd>D</kbd></div>
-                        <span class="shortcut-desc">Toggle overview mode</span>
-                    </li>
-                    <li class="shortcut-item">
-                        <div class="shortcut-keys">
-                            <kbd>←</kbd> / <kbd>→</kbd>
-                        </div>
-                        <span class="shortcut-desc"
-                            >Scroll tracks horizontally</span
-                        >
+                        <span class="shortcut-desc">Open site search</span>
                     </li>
                     <li class="shortcut-item">
                         <div class="shortcut-keys">
                             <kbd>↑</kbd> / <kbd>↓</kbd>
                         </div>
-                        <span class="shortcut-desc"
-                            >Scroll tracks vertically</span
-                        >
+                        <span class="shortcut-desc">Move through results</span>
                     </li>
                     <li class="shortcut-item">
-                        <div class="shortcut-keys">
-                            <kbd>Home</kbd> / <kbd>End</kbd>
-                        </div>
-                        <span class="shortcut-desc"
-                            >Scroll to start or end of tracks</span
-                        >
-                    </li>
-                </ul>
-            </div>
-
-            <!-- Category: Mobile Actions -->
-            <div class="shortcut-category-section" data-category="mobile">
-                <h3>Mobile Navigation</h3>
-                <ul class="shortcut-list">
-                    <li class="shortcut-item">
-                        <div class="shortcut-keys">
-                            Double-Tap <kbd>Menu</kbd> (FAB)
-                        </div>
-                        <span class="shortcut-desc"
-                            >Jump to landing page</span
-                        >
-                    </li>
-                    <li class="shortcut-item">
-                        <div class="shortcut-keys">
-                            Tap <kbd>▲</kbd> (FAB)
-                        </div>
-                        <span class="shortcut-desc"
-                            >Scroll back to landing page</span
-                        >
+                        <div class="shortcut-keys"><kbd>Enter</kbd></div>
+                        <span class="shortcut-desc">Open selected result</span>
                     </li>
                 </ul>
             </div>
@@ -347,6 +272,17 @@
                 filterShortcuts(e.target.value);
             });
         }
+
+        // "/" toggles the help menu, matching the hint in the dialog.
+        document.addEventListener("keydown", (e) => {
+            if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+            const active = document.activeElement;
+            if (active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA" || active.isContentEditable)) return;
+            if (!helpModal) return;
+            e.preventDefault();
+            if (helpModal.open) helpModal.close();
+            else helpModal.showModal();
+        });
 
         if (helpModal) {
             const observer = new MutationObserver((mutations) => {

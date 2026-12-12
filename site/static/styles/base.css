@@ -67,8 +67,8 @@
 
 i,
 em {
-    font-family: "InterItalic", var(--font-family-sans);
-    font-style: normal;
+    font-family: var(--font-family-sans);
+    font-style: italic;
 }
 
 strong,

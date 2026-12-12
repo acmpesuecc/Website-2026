@@ -3,9 +3,10 @@
 {{ template "head" .}}
 
 <body class="site-body">
+    <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
     {{template "header" .}}
     <main class="container site-main" {{ if ne .PageURL "index.html" }} id="win-direct" {{ else }} id="root-window" {{ end }} role="main">
-        <article class="content">
+        <article class="content" id="main-content" tabindex="-1">
             <section class="body">
 
             {{ if ne (len $PageData.Frontmatter.Title) 0 }}
@@ -20,6 +21,8 @@
                     {{ if $PageData.Frontmatter.Date }}
                     <span class="post-date">{{ if $PageData.Frontmatter.Authors }}• {{ end }}{{ $PageData.Frontmatter.Date }}</span>
                     {{ end }}
+                    <span class="post-date">•</span>
+                    <span class="reading-time" id="reading-time"></span>
                     </div>
                     <div class="metadata-actions">
                     {{ if $PageData.Frontmatter.Tags }}
@@ -77,6 +80,10 @@
                 {{ end }}
             </div>
             {{ end }}
+
+            <details id="article-toc" class="article-toc" hidden>
+                <summary>On this page</summary>
+            </details>
 
             <!-- shows the markdown body -->
             <div class="page-body">

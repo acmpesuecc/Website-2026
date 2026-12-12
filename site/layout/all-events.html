@@ -21,7 +21,9 @@
             </div>
         </header>
 
-        <article class="content">
+        {{template "collection-tools" .}}
+
+        <article class="content" id="main-content" tabindex="-1">
             <section class="events-grid">
     {{range $key, $events := .DeepDataMerge.CollectionsMap}}
         {{if eq $key "collections/events.html"}}
@@ -34,6 +36,9 @@
                                 <img src="{{$Post.Frontmatter.PreviewImage}}" alt="pixel art" loading="lazy" decoding="async"/>
                             {{ else }}
                                 <img src="/static/images/placeholder.png" alt="placeholder" loading="lazy" decoding="async"/>
+                            {{ end }}
+                            {{ if $Post.Frontmatter.Date }}
+                            <span class="event-date-badge">{{$Post.Frontmatter.Date}}</span>
                             {{ end }}
                         </div>
                         <div class="event-info">

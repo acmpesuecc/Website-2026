@@ -3,6 +3,8 @@
 {{ $PageData := index .DeepDataMerge.Templates .PageURL }} {{if eq $PageData nil
 }} {{ $PageData = .TemplateData }} {{end}}
 
+<a class="skip-link" href="#main-content">Skip to content</a>
+
 <header class="site-header">
     <div class="container header-inner">
         <div class="brand">
@@ -11,6 +13,7 @@
                     fetchpriority="high" decoding="async" /></a>
         </div>
         <nav id="mobile-nav" class="site-nav" aria-label="Main navigation">
+            <button class="nav-close" id="navClose" type="button" aria-label="Close menu">✕</button>
             {{range $index_no, $map := .DeepDataMerge.LayoutConfig.Navbar}}
             {{range $key, $value := $map}}
             <a class="navitem" href="/{{ $value }}">{{ $key }}</a>
@@ -18,35 +21,69 @@
             {{end}}
         </nav>
         <div class="actions">
+            <button class="help-btn" id="openHelp" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (/)" aria-haspopup="dialog">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            </button>
+            <button class="search-btn" id="openSearch" aria-label="Search (Shift+K)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--brand-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </button>
             <button class="hamburger" id="hamburger" aria-controls="mobile-nav" aria-expanded="false"
                 aria-label="Open menu">☰</button>
-            <button class="search-btn" id="openSearch" aria-label="Search (Shift+K)">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--brand-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            </button>
         </div>
     </div>
 </header>
+<div id="nav-backdrop" class="nav-backdrop" hidden></div>
 
 <script>
     (function() {
+        const body = document.body;
         const hamburger = document.getElementById('hamburger');
+        const nav = document.getElementById('mobile-nav');
+        const navClose = document.getElementById('navClose');
+        const backdrop = document.getElementById('nav-backdrop');
+        const isOpen = () => body.classList.contains('nav-open');
+
+        function openNav() {
+            body.classList.add('nav-open', 'nav-locked');
+            if (hamburger) {
+                hamburger.setAttribute('aria-expanded', 'true');
+                hamburger.setAttribute('aria-label', 'Close menu');
+            }
+            if (backdrop) backdrop.hidden = false;
+            if (navClose) navClose.focus();
+        }
+
+        function closeNav(returnFocus) {
+            body.classList.remove('nav-open', 'nav-locked');
+            if (hamburger) {
+                hamburger.setAttribute('aria-expanded', 'false');
+                hamburger.setAttribute('aria-label', 'Open menu');
+            }
+            if (backdrop) backdrop.hidden = true;
+            if (returnFocus && hamburger) hamburger.focus();
+        }
+
         if (hamburger) {
             hamburger.addEventListener('click', (e) => {
                 e.stopPropagation();
-                document.body.classList.toggle('nav-open');
-                const isOpen = document.body.classList.contains('nav-open');
-                hamburger.setAttribute('aria-expanded', isOpen);
+                isOpen() ? closeNav(true) : openNav();
             });
         }
-        
-        document.addEventListener('click', (e) => {
-            if (document.body.classList.contains('nav-open')) {
-                const nav = document.getElementById('mobile-nav');
-                if (nav && !nav.contains(e.target) && e.target !== hamburger) {
-                    document.body.classList.remove('nav-open');
-                    hamburger.setAttribute('aria-expanded', 'false');
-                }
-            }
+        if (navClose) navClose.addEventListener('click', () => closeNav(true));
+        if (backdrop) backdrop.addEventListener('click', () => closeNav(true));
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && isOpen()) closeNav(true);
+        });
+
+        if (nav) {
+            nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => closeNav(false)));
+        }
+
+        // Close the drawer if the viewport grows into the desktop layout.
+        const desktop = window.matchMedia('(min-width: 901px)');
+        desktop.addEventListener('change', (e) => {
+            if (e.matches && isOpen()) closeNav(false);
         });
 
         const header = document.querySelector('.site-header');
@@ -82,6 +119,7 @@
                 }
                 if (isMatch) {
                     item.classList.add('active');
+                    item.setAttribute('aria-current', 'page');
                 }
             }
         });

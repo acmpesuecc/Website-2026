@@ -571,7 +571,7 @@ h4 > code,
 a > code {
     padding: 0.15rem 0.5rem;
     border-radius: 6px;
-    font-family: JuliaMono, monospace;
+    font-family: "PT Mono", "Roboto Mono", monospace;
     color: var(--brand-color);
     background-color: var(--inline-code-bg);
     white-space: pre-wrap;
@@ -593,8 +593,8 @@ h5 > i,
 h5 > em,
 h6 > i,
 h6 > em {
-    font-family: InterItalic, sans-serif;
-    font-style: normal;
+    font-family: Inter, var(--font-family-sans);
+    font-style: italic;
     font-weight: 600;
     color: var(--color-primary);
     line-height: 1.2;

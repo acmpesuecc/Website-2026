@@ -1,14 +1,15 @@
 {{define "search"}}
-<!-- Overlay search activated with Cmd/Ctrl+K or search icon -->
+<!-- Overlay search activated with Shift+K or the search icon -->
 <div class="search-overlay" id="searchOverlay" aria-hidden="true">
   <div class="search-box" role="dialog" aria-modal="true" aria-label="Search">
     <div class="search-input-row">
-      <input id="searchSiteInput" type="text" placeholder="Search posts or pages — fuzzy search" autocomplete="off"
-        aria-label="Search site" />
+      <input id="searchSiteInput" type="text" placeholder="Search posts or pages" autocomplete="off"
+        role="combobox" aria-label="Search site" aria-autocomplete="list"
+        aria-controls="site_search_result" aria-expanded="true" />
       <button id="closeSearch" class="close-search" aria-label="Close search">✕</button>
     </div>
-    <div class="search-hint">Show fuzzy search — try partial words or titles</div>
-    <div id="site_search_result" class="search-results"></div>
+    <div class="search-hint">Fuzzy search across titles, descriptions and tags</div>
+    <div id="site_search_result" class="search-results" role="listbox" aria-label="Search results"></div>
   </div>
 </div>
 <script>
@@ -16,8 +17,11 @@
     const overlay = document.getElementById('searchOverlay');
     const input = document.getElementById('searchSiteInput');
     const results = document.getElementById('site_search_result');
-    const openBtns = document.querySelectorAll('#openSearch, .fab-search, .search-btn');
     const closeBtn = document.getElementById('closeSearch');
+    if (!overlay || !input || !results) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = window.matchMedia('(pointer: fine)').matches;
 
     function getBasePath() {
       const parts = window.location.pathname.split('/');
@@ -30,87 +34,211 @@
       return '';
     }
 
+    // Fetch the index once and reuse it for every query.
+    let indexPromise = null;
+    let entries = null;
+    function loadIndex() {
+      if (!indexPromise) {
+        indexPromise = fetch(getBasePath() + '/static/index.json')
+          .then((r) => {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+          })
+          .then((data) => {
+            entries = Object.keys(data).map((key) => {
+              const item = data[key] || {};
+              const fm = item.Frontmatter || {};
+              return {
+                title: fm.Title || key,
+                description: fm.Description || '',
+                tags: Array.isArray(fm.Tags) ? fm.Tags.join(' ') : '',
+                url: getBasePath() + '/' + item.CompleteURL,
+              };
+            });
+            entries.forEach((e) => {
+              e.titleLower = e.title.toLowerCase();
+              e.haystack = (e.title + ' ' + e.description + ' ' + e.tags).toLowerCase();
+            });
+            return entries;
+          })
+          .catch((err) => {
+            indexPromise = null; // allow a retry on the next query
+            throw err;
+          });
+      }
+      return indexPromise;
+    }
 
+    // Score a fuzzy match: exact substring beats scattered subsequence.
+    function score(entry, terms) {
+      let total = 0;
+      for (const term of terms) {
+        const inHaystack = entry.haystack.indexOf(term);
+        if (inHaystack === -1) return -1;
+        let s = 1;
+        const inTitle = entry.titleLower.indexOf(term);
+        if (inTitle !== -1) s += 10;
+        if (entry.titleLower.startsWith(term)) s += 8;
+        total += s;
+      }
+      return total;
+    }
+
+    let activeIndex = -1;
+    let currentLinks = [];
+
+    function clearResults() {
+      results.textContent = '';
+      currentLinks = [];
+      activeIndex = -1;
+      input.removeAttribute('aria-activedescendant');
+    }
+
+    function setActive(next) {
+      if (!currentLinks.length) return;
+      if (activeIndex >= 0) currentLinks[activeIndex].classList.remove('is-active');
+      activeIndex = (next + currentLinks.length) % currentLinks.length;
+      const link = currentLinks[activeIndex];
+      link.classList.add('is-active');
+      input.setAttribute('aria-activedescendant', link.id);
+      link.scrollIntoView({ block: 'nearest' });
+    }
+
+    function appendHighlighted(container, text, terms) {
+      // Highlight the first matching term without using innerHTML.
+      const lower = text.toLowerCase();
+      let idx = -1, len = 0;
+      for (const term of terms) {
+        const i = lower.indexOf(term);
+        if (i !== -1 && (idx === -1 || i < idx)) { idx = i; len = term.length; }
+      }
+      if (idx === -1) { container.textContent = text; return; }
+      container.append(document.createTextNode(text.slice(0, idx)));
+      const mark = document.createElement('mark');
+      mark.textContent = text.slice(idx, idx + len);
+      container.append(mark, document.createTextNode(text.slice(idx + len)));
+    }
+
+    function render(list, terms) {
+      clearResults();
+      if (!list.length) {
+        results.textContent = 'No results';
+        return;
+      }
+      list.forEach((entry, i) => {
+        const a = document.createElement('a');
+        a.className = 'search-link';
+        a.id = 'search-result-' + i;
+        a.href = entry.url;
+        a.setAttribute('role', 'option');
+        appendHighlighted(a, entry.title, terms);
+        if (entry.description) {
+          const p = document.createElement('span');
+          p.className = 'search-result-desc';
+          appendHighlighted(p, entry.description, terms);
+          a.append(p);
+        }
+        a.addEventListener('click', hide);
+        results.appendChild(a);
+        currentLinks.push(a);
+      });
+    }
+
+    function runSearch() {
+      const q = input.value.trim().toLowerCase();
+      if (!q) { clearResults(); return; }
+      const terms = q.split(/\s+/).filter(Boolean);
+      loadIndex()
+        .then((all) => {
+          const scored = all
+            .map((entry) => ({ entry, s: score(entry, terms) }))
+            .filter((x) => x.s > 0)
+            .sort((a, b) => b.s - a.s)
+            .slice(0, 20)
+            .map((x) => x.entry);
+          render(scored, terms);
+        })
+        .catch(() => { results.textContent = 'Search unavailable'; });
+    }
 
     function show() {
       overlay.classList.add('open');
       overlay.setAttribute('aria-hidden', 'false');
       input.focus();
       const helpModal = document.getElementById('help-modal');
-      if (helpModal && helpModal.open) {
-        helpModal.close();
-      }
+      if (helpModal && helpModal.open) helpModal.close();
+      loadIndex().catch(() => {});
     }
-    function hide() { overlay.classList.remove('open'); overlay.setAttribute('aria-hidden', 'true'); input.value = ''; results.innerHTML = ''; }
+    function hide() {
+      overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden', 'true');
+      input.value = '';
+      clearResults();
+    }
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { hide(); return; }
 
       const active = document.activeElement;
-      if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.isContentEditable)) {
-        return;
-      }
-      if ((e.key === 'k' || e.key === 'K' || e.code === 'KeyK') && e.shiftKey && !e.ctrlKey && !e.metaKey) {
+      const typing = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.isContentEditable);
+      if (typing) return;
+      if ((e.key === 'k' || e.key === 'K') && e.shiftKey && !e.ctrlKey && !e.metaKey) {
         e.preventDefault();
         show();
       }
     });
 
-    openBtns.forEach(btn => btn.addEventListener('click', function () { show(); }));
-    if (closeBtn) closeBtn.addEventListener('click', function () { hide(); });
+    // Arrow keys / Enter while the search is open.
+    input.addEventListener('keydown', function (e) {
+      if (!currentLinks.length) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); setActive(activeIndex + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(activeIndex - 1); }
+      else if (e.key === 'Enter' && activeIndex >= 0) {
+        e.preventDefault();
+        window.location.href = currentLinks[activeIndex].href;
+      }
+    });
+
+    // De-duplicate so an element matches by several selectors only once.
+    new Set(document.querySelectorAll('#openSearch, .fab-search, .search-btn'))
+      .forEach((btn) => btn.addEventListener('click', show));
+    if (closeBtn) closeBtn.addEventListener('click', hide);
     overlay.addEventListener('click', function (e) { if (e.target === overlay) hide(); });
 
-    const searchBox = document.querySelector('.search-box');
-    if (searchBox) {
-      searchBox.addEventListener('mousemove', (e) => {
-        const rect = searchBox.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
+    if (finePointer && !reduceMotion) {
+      const searchBox = document.querySelector('.search-box');
+      if (searchBox) {
+        let raf = 0, lastEvent = null;
+        searchBox.addEventListener('pointermove', (e) => {
+          lastEvent = e;
+          if (raf) return;
+          raf = requestAnimationFrame(() => {
+            raf = 0;
+            const rect = searchBox.getBoundingClientRect();
+            const x = lastEvent.clientX - rect.left;
+            const y = lastEvent.clientY - rect.top;
 
-        searchBox.style.setProperty('--mouse-x', `${x}px`);
-        searchBox.style.setProperty('--mouse-y', `${y}px`);
+            searchBox.style.setProperty('--mouse-x', `${x}px`);
+            searchBox.style.setProperty('--mouse-y', `${y}px`);
 
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        const tiltX = -(y - centerY) / centerY * 3.5;
-        const tiltY = (x - centerX) / centerX * 3.5;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            searchBox.style.setProperty('--tilt-x', `${-(y - centerY) / centerY * 3.5}deg`);
+            searchBox.style.setProperty('--tilt-y', `${(x - centerX) / centerX * 3.5}deg`);
+          });
+        }, { passive: true });
 
-        searchBox.style.setProperty('--tilt-x', `${tiltX}deg`);
-        searchBox.style.setProperty('--tilt-y', `${tiltY}deg`);
-      });
-
-      searchBox.addEventListener('mouseleave', () => {
-        searchBox.style.setProperty('--tilt-x', '0deg');
-        searchBox.style.setProperty('--tilt-y', '0deg');
-      });
+        searchBox.addEventListener('pointerleave', () => {
+          searchBox.style.setProperty('--tilt-x', '0deg');
+          searchBox.style.setProperty('--tilt-y', '0deg');
+        });
+      }
     }
 
-    // search logic (debounced simple implementation)
-    let timeout; input.addEventListener('input', function () {
-      clearTimeout(timeout); timeout = setTimeout(() => {
-        const q = input.value.trim().toLowerCase(); if (!q) { results.innerHTML = ''; return }
-        fetch(getBasePath() + '/static/index.json').then(r => r.json()).then(data => {
-          results.innerHTML = '';
-          let found = false;
-          for (key in data) {
-            const title = data[key]['Frontmatter']['Title'] || '';
-            if (title.toLowerCase().includes(q)) {
-              found = true;
-              const a = document.createElement('a');
-              a.textContent = title;
-              const path = getBasePath() + '/' + data[key]['CompleteURL'];
-              a.href = path;
-              a.className = 'search-link';
-              a.addEventListener('click', function (e) {
-                hide();
-              });
-              results.appendChild(a);
-              results.appendChild(document.createElement('br'));
-            }
-          }
-          if (!found) results.textContent = 'No results';
-        }).catch(err => { console.error(err); results.textContent = 'Search unavailable' })
-      }, 180)
+    let timeout;
+    input.addEventListener('input', function () {
+      clearTimeout(timeout);
+      timeout = setTimeout(runSearch, 140);
     });
   })();
 </script>

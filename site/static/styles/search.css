@@ -137,11 +137,28 @@
     border: 1px solid transparent;
 }
 
-.search-results a.search-link:hover {
+.search-results a.search-link:hover,
+.search-results a.search-link.is-active {
     background: rgba(0, 170, 254, 0.1);
     border-color: rgba(0, 170, 254, 0.25);
     color: #fff;
     transform: translateX(4px);
+}
+
+.search-results a.search-link mark {
+    background: rgba(0, 170, 254, 0.22);
+    color: inherit;
+    border-radius: 3px;
+    padding: 0 2px;
+}
+
+.search-result-desc {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: #8bb8d6;
+    line-height: 1.4;
 }
 
 .search-results br {

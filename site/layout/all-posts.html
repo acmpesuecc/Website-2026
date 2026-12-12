@@ -31,9 +31,9 @@
                 <div class="blog-card-inner">
                     <div class="blog-thumb">
                         {{ if $Post.Frontmatter.PreviewImage }}
-                            <img src="{{$Post.Frontmatter.PreviewImage}}" alt="pixel art"/>
+                            <img src="{{$Post.Frontmatter.PreviewImage}}" alt="pixel art" loading="lazy" decoding="async"/>
                         {{ else }}
-                            <img src="/static/images/placeholder.png" alt="placeholder"/>
+                            <img src="/static/images/placeholder.png" alt="placeholder" loading="lazy" decoding="async"/>
                         {{ end }}
                     </div>
                     <div class="blog-info">

@@ -7,7 +7,8 @@
     <div class="container header-inner">
         <div class="brand">
             <a href="/" aria-label="{{ .DeepDataMerge.LayoutConfig.SiteTitle }}"><img src="/static/images/anna.png"
-                    alt="{{ .DeepDataMerge.LayoutConfig.SiteTitle }}" class="brand-logo" /></a>
+                    alt="{{ .DeepDataMerge.LayoutConfig.SiteTitle }}" class="brand-logo" width="48" height="48"
+                    fetchpriority="high" decoding="async" /></a>
         </div>
         <nav id="mobile-nav" class="site-nav" aria-label="Main navigation">
             {{range $index_no, $map := .DeepDataMerge.LayoutConfig.Navbar}}
@@ -49,14 +50,20 @@
         });
 
         const header = document.querySelector('.site-header');
-        if (header) {
-            header.addEventListener('mousemove', (e) => {
-                const rect = header.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                header.style.setProperty('--header-mouse-x', `${x}px`);
-                header.style.setProperty('--header-mouse-y', `${y}px`);
-            });
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const finePointer = window.matchMedia('(pointer: fine)').matches;
+        if (header && !reduceMotion && finePointer) {
+            let raf = 0, lastEvent = null;
+            header.addEventListener('pointermove', (e) => {
+                lastEvent = e;
+                if (raf) return;
+                raf = requestAnimationFrame(() => {
+                    raf = 0;
+                    const rect = header.getBoundingClientRect();
+                    header.style.setProperty('--header-mouse-x', `${lastEvent.clientX - rect.left}px`);
+                    header.style.setProperty('--header-mouse-y', `${lastEvent.clientY - rect.top}px`);
+                });
+            }, { passive: true });
         }
 
         const currentPath = window.location.pathname;

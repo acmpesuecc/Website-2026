@@ -34,11 +34,15 @@ layout: page
       rootWindow.prepend(rootDots);
     }
 
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     if (rootWindow && !rootWindow.dataset.cursorBound) {
       let currentX = -200, currentY = -200;
       let targetX = -200, targetY = -200;
-      
+      let running = false;
+
       function animate() {
+        if (!running) return;
         if (document.body.classList.contains('overview-mode')) {
           requestAnimationFrame(animate);
           return;
@@ -68,13 +72,25 @@ layout: page
           requestAnimationFrame(animate);
         }
       }
-      requestAnimationFrame(animate);
 
-      rootWindow.addEventListener('mousemove', (e) => {
+      function start() {
+        if (running || reduceMotion) return;
+        running = true;
+        requestAnimationFrame(animate);
+      }
+      function stop() { running = false; }
+
+      // Pause the animation loop while the tab is hidden.
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stop(); else start();
+      });
+      if (!document.hidden) start();
+
+      rootWindow.addEventListener('pointermove', (e) => {
         const rect = rootWindow.getBoundingClientRect();
         targetX = e.clientX - rect.left;
         targetY = e.clientY - rect.top;
-      });
+      }, { passive: true });
       rootWindow.dataset.cursorBound = 'true';
     }
   })();

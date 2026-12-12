@@ -1,7 +1,5 @@
-@import url("https://fonts.googleapis.com/css2?family=PT+Mono&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap");
+/* Fonts are loaded once from the document head (partials/head.html) with
+   preconnect + display=swap so they don't block rendering. */
 
 :root {
     --brand-color: #00aafe;
@@ -113,21 +111,33 @@ body {
     line-height: 1.7;
 }
 
-@font-face {
-    font-family: monospace;
-    src: url(/static/fonts/mono/JuliaMono.ttf);
-    font-display: swap;
-}
-
-@supports (font-variation-settings: normal) {
-    :root {
-        font-family: Inter;
-    }
-}
-
 /* Prevent horizontal overflow on small viewports */
 html,
 body {
     min-width: 0;
     overflow-x: hidden;
+}
+
+/* Keep anchor targets clear of the fixed header */
+html {
+    scroll-padding-top: 90px;
+    scroll-behavior: smooth;
+}
+
+/* Respect reduced-motion preferences across the whole site */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Visible, consistent keyboard focus */
+:focus-visible {
+    outline: 2px solid var(--brand-color);
+    outline-offset: 3px;
 }

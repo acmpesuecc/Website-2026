@@ -8,7 +8,17 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="color-scheme" content="dark" />
         <title>{{$PageData.Frontmatter.Title}}</title>
+
+        <!-- Fonts: preconnect first, then a single non-blocking-by-chain request -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lora:wght@400;600;700&family=PT+Mono&family=Roboto+Mono:wght@400;500;600&display=swap"
+        />
 
         <!-- Modular site stylesheets -->
         <link rel="stylesheet" href="/static/styles/base.css" />
@@ -40,7 +50,7 @@
             href="/static/images/anna.png"
         />
         <link rel="apple-touch-icon" href="/static/images/anna.png" />
-        <meta name="theme-color" content="#ffffff" />
+        <meta name="theme-color" content="#000c23" />
 
         <!-- Highlight.js theme (dark variant) -->
         <link
@@ -49,10 +59,8 @@
         />
 
         <!-- External Scripts (highlight.js + copy plugin) -->
-        <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
-        <script src="https://unpkg.com/highlightjs-copy/dist/highlightjs-copy.min.js"></script>
-
-
+        <script defer src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+        <script defer src="https://unpkg.com/highlightjs-copy/dist/highlightjs-copy.min.js"></script>
 
         <link
             rel="alternate"
@@ -94,13 +102,17 @@
             content="{{ $PageData.Frontmatter.Description }}"
         />
 
-        <script defer>
-            if (typeof hljs !== "undefined") {
-                hljs.highlightAll();
+        <script>
+            // highlight.js is loaded with `defer`, so wait until the DOM is
+            // ready (deferred scripts run before this event fires).
+            document.addEventListener("DOMContentLoaded", function () {
+                if (typeof hljs === "undefined") return;
+                if (!document.querySelector("pre code")) return;
                 if (typeof CopyButtonPlugin !== "undefined") {
                     hljs.addPlugin(new CopyButtonPlugin());
                 }
-            }
+                hljs.highlightAll();
+            });
         </script>
     </head>
     {{end}}

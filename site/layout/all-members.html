@@ -29,37 +29,37 @@
                 <section class="member-cards-grid">
                     {{ range $Post := $members }} {{ if eq $Post.Frontmatter.Description "Chair" }}
                         <a class="member-card-compact" href="/{{$Post.CompleteURL}}">
-                            <div class="member-thumb">{{if $Post.Frontmatter.PreviewImage}}<img src="{{$Post.Frontmatter.PreviewImage}}" alt="{{$Post.Frontmatter.Title}}"/>{{end}}</div>
+                            <div class="member-thumb">{{if $Post.Frontmatter.PreviewImage}}<img src="{{$Post.Frontmatter.PreviewImage}}" alt="{{$Post.Frontmatter.Title}}" loading="lazy" decoding="async"/>{{end}}</div>
                             <div class="member-card-info-compact"><h3>{{$Post.Frontmatter.Title}}</h3><p class="member-designation-compact">{{$Post.Frontmatter.Description}}</p></div>
                         </a>
                     {{ end }}{{ end }}
                     {{ range $Post := $members }} {{ if eq $Post.Frontmatter.Description "Vice Chair" }}
                         <a class="member-card-compact" href="/{{$Post.CompleteURL}}">
-                            <div class="member-thumb">{{if $Post.Frontmatter.PreviewImage}}<img src="{{$Post.Frontmatter.PreviewImage}}" alt="{{$Post.Frontmatter.Title}}"/>{{end}}</div>
+                            <div class="member-thumb">{{if $Post.Frontmatter.PreviewImage}}<img src="{{$Post.Frontmatter.PreviewImage}}" alt="{{$Post.Frontmatter.Title}}" loading="lazy" decoding="async"/>{{end}}</div>
                             <div class="member-card-info-compact"><h3>{{$Post.Frontmatter.Title}}</h3><p class="member-designation-compact">{{$Post.Frontmatter.Description}}</p></div>
                         </a>
                     {{ end }}{{ end }}
                     {{ range $Post := $members }} {{ if eq $Post.Frontmatter.Description "Secretary" }}
                         <a class="member-card-compact" href="/{{$Post.CompleteURL}}">
-                            <div class="member-thumb">{{if $Post.Frontmatter.PreviewImage}}<img src="{{$Post.Frontmatter.PreviewImage}}" alt="{{$Post.Frontmatter.Title}}"/>{{end}}</div>
+                            <div class="member-thumb">{{if $Post.Frontmatter.PreviewImage}}<img src="{{$Post.Frontmatter.PreviewImage}}" alt="{{$Post.Frontmatter.Title}}" loading="lazy" decoding="async"/>{{end}}</div>
                             <div class="member-card-info-compact"><h3>{{$Post.Frontmatter.Title}}</h3><p class="member-designation-compact">{{$Post.Frontmatter.Description}}</p></div>
                         </a>
                     {{ end }}{{ end }}
                     {{ range $Post := $members }} {{ if eq $Post.Frontmatter.Description "Treasurer" }}
                         <a class="member-card-compact" href="/{{$Post.CompleteURL}}">
-                            <div class="member-thumb">{{if $Post.Frontmatter.PreviewImage}}<img src="{{$Post.Frontmatter.PreviewImage}}" alt="{{$Post.Frontmatter.Title}}"/>{{end}}</div>
+                            <div class="member-thumb">{{if $Post.Frontmatter.PreviewImage}}<img src="{{$Post.Frontmatter.PreviewImage}}" alt="{{$Post.Frontmatter.Title}}" loading="lazy" decoding="async"/>{{end}}</div>
                             <div class="member-card-info-compact"><h3>{{$Post.Frontmatter.Title}}</h3><p class="member-designation-compact">{{$Post.Frontmatter.Description}}</p></div>
                         </a>
                     {{ end }}{{ end }}
                     {{ range $Post := $members }} {{ if eq $Post.Frontmatter.Description "Membership Chair" }}
                         <a class="member-card-compact" href="/{{$Post.CompleteURL}}">
-                            <div class="member-thumb">{{if $Post.Frontmatter.PreviewImage}}<img src="{{$Post.Frontmatter.PreviewImage}}" alt="{{$Post.Frontmatter.Title}}"/>{{end}}</div>
+                            <div class="member-thumb">{{if $Post.Frontmatter.PreviewImage}}<img src="{{$Post.Frontmatter.PreviewImage}}" alt="{{$Post.Frontmatter.Title}}" loading="lazy" decoding="async"/>{{end}}</div>
                             <div class="member-card-info-compact"><h3>{{$Post.Frontmatter.Title}}</h3><p class="member-designation-compact">{{$Post.Frontmatter.Description}}</p></div>
                         </a>
                     {{ end }}{{ end }}
                     {{ range $Post := $members }} {{ if eq $Post.Frontmatter.Description "Webmaster" }}
                         <a class="member-card-compact" href="/{{$Post.CompleteURL}}">
-                            <div class="member-thumb">{{if $Post.Frontmatter.PreviewImage}}<img src="{{$Post.Frontmatter.PreviewImage}}" alt="{{$Post.Frontmatter.Title}}"/>{{end}}</div>
+                            <div class="member-thumb">{{if $Post.Frontmatter.PreviewImage}}<img src="{{$Post.Frontmatter.PreviewImage}}" alt="{{$Post.Frontmatter.Title}}" loading="lazy" decoding="async"/>{{end}}</div>
                             <div class="member-card-info-compact"><h3>{{$Post.Frontmatter.Title}}</h3><p class="member-designation-compact">{{$Post.Frontmatter.Description}}</p></div>
                         </a>
                     {{ end }}{{ end }}
@@ -70,7 +70,7 @@
                     {{ range $Post := $members }}
                         {{ if eq $Post.Frontmatter.Description "Club Member" }}
                             <a class="member-card-compact" href="/{{$Post.CompleteURL}}">
-                                <div class="member-thumb">{{if $Post.Frontmatter.PreviewImage}}<img src="{{$Post.Frontmatter.PreviewImage}}" alt="{{$Post.Frontmatter.Title}}"/>{{end}}</div>
+                                <div class="member-thumb">{{if $Post.Frontmatter.PreviewImage}}<img src="{{$Post.Frontmatter.PreviewImage}}" alt="{{$Post.Frontmatter.Title}}" loading="lazy" decoding="async"/>{{end}}</div>
                                 <div class="member-card-info-compact"><h3>{{$Post.Frontmatter.Title}}</h3><p class="member-designation-compact">{{$Post.Frontmatter.Description}}</p></div>
                             </a>
                         {{ end }}

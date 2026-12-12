@@ -16,7 +16,7 @@
                 <div class="profile-header-grid">
                     <div class="profile-photo-large">
                         {{ if $PageData.Frontmatter.PreviewImage }}
-                        <img src="{{ $PageData.Frontmatter.PreviewImage }}" alt="{{ $PageData.Frontmatter.Title }}" />
+                        <img src="{{ $PageData.Frontmatter.PreviewImage }}" alt="{{ $PageData.Frontmatter.Title }}" decoding="async" />
                         {{ end }}
                     </div>
                     <div class="profile-intro">

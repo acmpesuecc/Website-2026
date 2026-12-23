@@ -93,7 +93,7 @@
         var countEl = document.getElementById("collectionCount");
         var emptyEl = document.getElementById("collectionEmpty");
         var cards = [].slice.call(document.querySelectorAll(
-            ".blog-card, .event-card, .member-card-compact"
+            ".blog-card, .event-card"
         ));
         var applyFilter = function () {
             var q = filter.value.trim().toLowerCase();
@@ -113,7 +113,7 @@
     /* ── Reveal cards on scroll ──────────────────────────────────────── */
     if (!reduceMotion && "IntersectionObserver" in window) {
         var revealTargets = document.querySelectorAll(
-            ".blog-card, .event-card, .member-card-compact"
+            ".blog-card, .event-card"
         );
         if (revealTargets.length) {
             var observer = new IntersectionObserver(function (entries) {

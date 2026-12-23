@@ -390,9 +390,7 @@
 
 /* ── Card polish ────────────────────────────────────────────────────── */
 .blog-thumb img,
-.event-thumb img,
-.member-thumb img,
-.member-photo-wrapper img {
+.event-thumb img {
     image-rendering: auto !important;
 }
 
@@ -403,14 +401,12 @@
 
 .blog-card,
 .event-card,
-.member-card-compact,
 .dir-card {
     -webkit-tap-highlight-color: transparent;
 }
 
 .blog-card:focus-visible .blog-card-inner,
 .event-card:focus-visible .event-card-inner,
-.member-card-compact:focus-visible,
 .dir-card:focus-visible {
     outline: 2px solid var(--brand-color);
     outline-offset: 3px;
@@ -503,7 +499,17 @@
 }
 
 body:not(.overview-mode) #root-window {
-    padding-top: 95px !important;
+    padding-top: 0 !important;
+}
+
+/* Home page: icons only, floating over the hero with nothing behind them. */
+.site-header.site-header-bare {
+    position: absolute;
+    background: none;
+    border-bottom: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
 }
 
 /* ── Landing hero entrance ─────────────────────────────────────────── */

@@ -112,6 +112,13 @@
     opacity: 1 !important;
     visibility: visible !important;
 
+    /* The logo file has a solid black tile behind the artwork. This mask follows
+       the artwork's outline (two diamonds + centre ellipse, slightly padded) and
+       feathers out, so the tile fades into the header and the logo stays intact. */
+    border-radius: 0;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 255'%3E%3Cfilter id='f' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='3'/%3E%3C/filter%3E%3Cg filter='url(%23f)' stroke='%23000' stroke-width='12' stroke-linejoin='round'%3E%3Cpath d='M129 24 217 76 129 128 41 76zM129 126 217 178 129 230 41 178z'/%3E%3Cellipse cx='129' cy='128' rx='56' ry='34'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 255'%3E%3Cfilter id='f' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='3'/%3E%3C/filter%3E%3Cg filter='url(%23f)' stroke='%23000' stroke-width='12' stroke-linejoin='round'%3E%3Cpath d='M129 24 217 76 129 128 41 76zM129 126 217 178 129 230 41 178z'/%3E%3Cellipse cx='129' cy='128' rx='56' ry='34'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+
     /* static by default — keep header calm; hover provides lift */
     position: relative;
     transform-origin: center;

@@ -11,10 +11,10 @@ layout: page
     <p class="root-tagline">A student led tech community at PES University centered around technology, creativity and collaboration</p>
   </div>
 
-  <nav class="root-nav glass-pill">
-    <a href="/about.html" class="m-link">About</a>
+  <nav class="root-nav glass-pill" aria-label="Main navigation">
+    <a href="/collections/announcements.html" class="m-link">Announcements</a>
     <div class="nav-separator"></div>
-    <a href="/collections/members.html" class="m-link">Members</a>
+    <a href="/about.html" class="m-link">About</a>
     <div class="nav-separator"></div>
     <a href="/collections/blogs.html" class="m-link">Blogs</a>
     <div class="nav-separator"></div>
